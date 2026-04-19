@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <title>BAMSSA Dinner & Award Night</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --navy: #0d0f1c;
+        --navy2: #141629;
+        --gold: #d09804;
+        --gold-light: #e8b30a;
+        --cream: #f5f0e8;
+        --cream2: #ede7da;
+        --white: #ffffff;
+        --text-dark: #1a1c2e;
+      }
+
+      html,
+      body {
+        
+        background: var(--navy);
+        font-family: "DM Sans", sans-serif;
+        overflow: hidden;
+      }
+    
+  
+
+      .page {
+        position: fixed;
+        inset: 0;
+        overflow-y: auto;
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+        opacity: 0;
+        pointer-events: none;
+       
+      }
+      .page.active {
+        opacity: 1;
+        pointer-events: all;
+        transform: translateX(0);
+      }
+      .page.exit-left {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+
+      #page-hero {
+        height: 100vh;
+        background: linear-gradient(
+          170deg,
+          #1a1e38 0%,
+          #0d0f1c 40%,
+          #0a0c18 100%
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+       
+        padding: 48px 24px 100px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* stars */
+      #page-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(
+            1px 1px at 15% 20%,
+            rgba(255, 255, 255, 0.6) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 80% 10%,
+            rgba(255, 255, 255, 0.5) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1.5px 1.5px at 55% 35%,
+            rgba(255, 255, 255, 0.4) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 25% 60%,
+            rgba(255, 255, 255, 0.3) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 90% 50%,
+            rgba(255, 255, 255, 0.5) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 70% 80%,
+            rgba(255, 255, 255, 0.3) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1.5px 1.5px at 40% 90%,
+            rgba(255, 255, 255, 0.4) 0%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 10% 85%,
+            rgba(255, 255, 255, 0.3) 0%,
+            transparent 100%
+          );
+        pointer-events: none;
+      }
+
+      #page-hero::after {
+        content: "";
+        position: absolute;
+        bottom: 180px;
+        left: -40px;
+        right: -40px;
+        height: 120px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(208, 152, 4, 0.12),
+          rgba(150, 180, 255, 0.08),
+          transparent
+        );
+        border-radius: 50%;
+        transform: rotate(-8deg);
+        pointer-events: none;
+      }
+
+      .hero-top {
+        text-align: center;
+        z-index: 1;
+      }
+      .hero-presents {
+        font-family: "Inter", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 3px;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+      }
+
+      .hero-trophy-wrap {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 12px 0;
+        flex: 1;
+      }
+
+      .trophy-svg {
+        width: 160px;
+        height: auto;
+        filter: drop-shadow(0 0 30px rgba(208, 152, 4, 0.5))
+          drop-shadow(0 0 60px rgba(208, 152, 4, 0.2));
+        animation: trophy-float 3.5s ease-in-out infinite;
+      }
+      @keyframes trophy-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .hero-text-block {
+        text-align: center;
+        z-index: 1;
+        padding: 0 4px;
+      }
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: clamp(44px, 12vw, 56px);
+        line-height: 1;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        margin-bottom: 16px;
+      }
+      .hero-sub {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--gold);
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 32px;
+      }
+      .hero-sub .star {
+        font-size: 12px;
+      }
+
+      .hero-bottom {
+        z-index: 1;
+        width: 100%;
+        text-align: center;
+      }
+
+      .btn-vote-now {
+        display: inline-block;
+        background: var(--cream);
+        color: var(--navy);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        padding: 15px 52px;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 24px rgba(208, 152, 4, 0.3);
+        transition: all 0.25s ease;
+        letter-spacing: 0.3px;
+        outline: none
+      }
+      .btn-vote-now:hover {
+        background: var(--gold);
+        color: var(--white);
+        transform: translateY(-2px);
+      }
+      .btn-vote-now:active {
+        transform: scale(0.97);
+      }
+
+      .hero-countdown {
+        margin-top: 14px;
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.65);
+        letter-spacing: 0.2px;
+      }
+      .hero-countdown span {
+        color: var(--white);
+        font-weight: 600;
+      }
+
+      #page-categories {
+        background: var(--navy);
+        color: var(--white);
+        
+      }
+
+      .cat-header {
+        background: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .cat-header-title {
+        font-family: "Inter", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.7);
+        text-transform: uppercase;
+      }
+      .cat-header-logo {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .cat-header-logo img {
+        width: 100%;
+      }
+      .cat-header-page {
+        font-family: "Inter", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.7);
+        text-transform: uppercase;
+      }
+
+      .cat-body {
+        padding: 24px 20px 140px;
+      }
+
+      .cat-heading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+      .cat-heading-line {
+        width: 60px;
+        height: 2.5px;
+        background: var(--gold);
+        margin-bottom: 22px;
+        border-radius: 2px;
+      }
+
+      .accordion {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .acc-item {
+        border-radius: 15px;
+        background: linear-gradient(
+          135deg,
+          rgb(255, 255, 255, 0.15) 0%,
+          rgb(255, 255, 255, 0.05) 100%
+        );
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgb(255, 255, 255, 0.2);
+        overflow: hidden;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+      }
+      .acc-item:hover {
+        background: linear-gradient(
+          135deg,
+          rgb(255, 255, 255, 0.25) 0%,
+          rgb(255, 255, 255, 0.1) 100%
+        );
+        border: 1px solid rgb(255, 255, 255, 0.4) 0%;
+      }
+      .acc-item.open {
+        box-shadow:
+          0 4px 24px rgba(0, 0, 0, 0.1),
+          0 0 10px rgba(212, 175, 55, 0.3);
+        border: 2px solid rgba(212, 175, 55, 0.5);
+      }
+      .acc-item.open:hover {
+        background: linear-gradient(
+          135deg,
+          rgb(255, 255, 255, 0.15) 0%,
+          rgb(255, 255, 255, 0.05) 100%
+        );
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 2px solid rgba(212, 175, 55, 0.5);
+      }
+
+      .acc-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        text-align: left;
+        transition: background 0.2s;
+      }
+      .acc-trigger:hover {
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .acc-chevron {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s;
+      }
+      .acc-chevron svg {
+        transition: transform 0.3s ease;
+      }
+      .acc-item.open .acc-chevron {
+        border-color: var(--gold);
+      }
+      .acc-item.open .acc-chevron svg {
+        transform: rotate(180deg);
+      }
+
+      .acc-panel {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .acc-item.open .acc-panel {
+        max-height: 800px;
+      }
+
+      .acc-candidate {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .acc-candidate:last-child {
+        border-bottom: none;
+      }
+      .cand-name {
+        flex: 1;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .vote-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+      .vote-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.5);
+        background: none;
+        color: var(--white);
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        line-height: 1;
+      }
+      .vote-btn:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      .vote-btn:active {
+        transform: scale(0.9);
+      }
+      .vote-count {
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--white);
+        min-width: 20px;
+        text-align: center;
+        transition: color 0.2s;
+      }
+      .vote-count.has-votes {
+        color: var(--gold);
+      }
+
+      .cat-footer {
+        position: sticky;
+        width: 100%;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(13, 15, 28, 0.85);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-top: 1px solid rgba(208, 152, 4, 0.3);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 100;
+      }
+      .footer-total-label {
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        color: var(--cream);
+        font-weight: 400;
+      }
+      .footer-total-amount {
+        font-family: "DM Sans", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--gold);
+      }
+      .btn-cast-vote {
+        background: linear-gradient(
+          135deg,
+          #d09804 0%,
+          #f1e5ac 50%,
+          #d09804 100%
+        );
+        color: var(--navy); 
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        border: none;
+        padding: 14px 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(208, 152, 4, 0.4);
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        overflow: hidden; 
+        position: relative;
+      }
+      .btn-cast-vote:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(208, 152, 4, 0.6);
+      }
+      .btn-cast-vote::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 20%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.4);
+        transform: rotate(30deg);
+        transition: all 0.5s;
+        animation: shimmer 3s infinite;
+      }
+
+      @keyframes shimmer{
+        0% {
+          left: -60%;
+        }
+        100% {
+          left: 150%;
+        }
+      }
+
+      .btn-cast-vote:active {
+        transform: scale(0.97);
+      }
+
+      #page-payment {
+        background: var(--navy);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 24px;
+      }
+
+      .pay-back {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border: none;
+        color: var(--white);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: background 0.2s;
+      }
+      .pay-back:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .pay-card {
+        background: var(--cream);
+        border-radius: 20px;
+        padding: 32px 28px;
+        width: 100%;
+        max-width: 380px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .pay-title {
+        font-family: "DM Sans", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--navy);
+        text-align: center;
+        margin-bottom: 4px;
+      }
+      .pay-sub {
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        color: #888;
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .pay-field {
+        width: 100%;
+        background: var(--white);
+        border: 1.5px solid #e0dcd4;
+        border-radius: 10px;
+        padding: 14px 16px;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        color: var(--navy);
+        margin-bottom: 12px;
+        outline: none;
+        transition: border-color 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .pay-field input {
+        border: none;
+        background: none;
+        outline: none;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        color: var(--navy);
+        width: 100%;
+      }
+      .pay-field input::placeholder {
+        color: #aaa;
+      }
+      .pay-field:focus-within {
+        border-color: var(--gold);
+      }
+      .pay-field svg {
+        flex-shrink: 0;
+        opacity: 0.4;
+      }
+
+      .pay-row {
+        display: flex;
+        gap: 10px;
+      }
+      .pay-row .pay-field {
+        flex: 1;
+      }
+
+      .pay-or {
+        text-align: center;
+        font-family: "Inter", sans-serif;
+        font-size: 12px;
+        color: #aaa;
+        margin: 14px 0 12px;
+        position: relative;
+      }
+
+      .pay-alt {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid #e5e0d8;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .pay-alt:hover {
+        opacity: 0.7;
+      }
+      .pay-alt:last-of-type {
+        border-bottom: none;
+        margin-bottom: 12px;
+      }
+      .pay-alt-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .pay-alt-label {
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--navy);
+      }
+
+      .btn-pay-now {
+        width: 100%;
+        background: var(--gold);
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        padding: 16px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        margin-top: 4px;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 20px rgba(208, 152, 4, 0.4);
+      }
+      .btn-pay-now:hover {
+        background: var(--gold-light);
+      }
+      .btn-pay-now:active {
+        transform: scale(0.98);
+      }
+
+      .pay-brands {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .pay-brands img,
+      .pay-brands svg {
+        height: 20px;
+        opacity: 0.6;
+      }
+      .pay-secured {
+        text-align: center;
+        font-family: "Inter", sans-serif;
+        font-size: 11px;
+        color: #aaa;
+        margin-top: 6px;
+      }
+
+      #page-success {
+        background: var(--navy);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 24px;
+        text-align: center;
+      }
+
+      .success-icon {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: #27ae60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 28px;
+        box-shadow: 0 0 40px rgba(39, 174, 96, 0.4);
+        animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+      @keyframes pop-in {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      .success-icon svg {
+        width: 44px;
+        height: 44px;
+      }
+
+      .success-title {
+        font-family: "DM Sans", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 10px;
+        animation: fade-up 0.5s 0.2s both ease;
+      }
+      .success-msg {
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.6;
+        margin-bottom: 36px;
+        animation: fade-up 0.5s 0.3s both ease;
+      }
+      .success-msg strong {
+        color: var(--white);
+      }
+
+      @keyframes fade-up {
+        0% {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .btn-back-voting {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--gold);
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        padding: 15px 32px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(208, 152, 4, 0.4);
+        transition: all 0.25s ease;
+        animation: fade-up 0.5s 0.4s both ease;
+      }
+      .btn-back-voting:hover {
+        background: var(--gold-light);
+        transform: translateY(-2px);
+      }
+      .btn-back-voting:active {
+        transform: scale(0.97);
+      }
+
+      /* ── Countdown utility ── */
+      #countdown-display {
+        font-weight: 700;
+      }
+
+.btn-vote-now {
+    /* existing styles remain */
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.btn-vote-now:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.btn-vote-now:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.btn-cast-vote {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.btn-cast-vote:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.btn-cast-vote:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+}
+
+.acc-trigger {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.acc-trigger:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.acc-trigger:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.vote-btn {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.vote-btn:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.vote-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.pay-back {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pay-back:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.pay-back:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.btn-pay-now {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.btn-pay-now:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.btn-pay-now:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+}
+
+.btn-back-voting {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.btn-back-voting:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.btn-back-voting:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+      /* scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(208, 152, 4, 0.3);
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="page active" id="page-hero">
+      <div class="hero-top">
+        <p class="hero-presents">BAMSSA Presents</p>
+      </div>
+
+      <div class="hero-trophy-wrap">
+        <svg
+          class="trophy-svg"
+          viewBox="0 0 160 220"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stop-color="#ffe066" />
+              <stop offset="100%" stop-color="#a67200" />
+            </radialGradient>
+            <linearGradient id="baseGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d4a017" />
+              <stop offset="100%" stop-color="#7a5000" />
+            </linearGradient>
+            <filter id="glow-filter">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          <!-- Star -->
+          <polygon
+            points="80,10 88,38 118,38 94,55 103,82 80,66 57,82 66,55 42,38 72,38"
+            fill="url(#glow)"
+            stroke="#a67200"
+            stroke-width="1"
+            filter="url(#glow-filter)"
+          />
+          <!-- Cup body -->
+          <path
+            d="M55 85 Q48 130 60 155 L100 155 Q112 130 105 85 Z"
+            fill="url(#glow)"
+          />
+          <!-- Cup shine -->
+          <path
+            d="M60 90 Q56 115 62 140"
+            stroke="rgba(255,255,255,0.3)"
+            stroke-width="3"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <!-- Handles -->
+          <path
+            d="M55 95 Q30 95 30 115 Q30 135 55 135"
+            stroke="#c8960c"
+            stroke-width="6"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <path
+            d="M105 95 Q130 95 130 115 Q130 135 105 135"
+            stroke="#c8960c"
+            stroke-width="6"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <!-- Neck -->
+          <rect
+            x="68"
+            y="155"
+            width="24"
+            height="18"
+            rx="3"
+            fill="url(#baseGrad)"
+          />
+          <!-- Base -->
+          <rect
+            x="52"
+            y="173"
+            width="56"
+            height="12"
+            rx="4"
+            fill="url(#baseGrad)"
+          />
+          <rect x="58" y="185" width="44" height="8" rx="3" fill="#a67200" />
+          <!-- Shine on star -->
+          <ellipse
+            cx="72"
+            cy="26"
+            rx="5"
+            ry="3"
+            fill="rgba(255,255,255,0.4)"
+            transform="rotate(-20 72 26)"
+          />
+        </svg>
+      </div>
+
+      <div class="hero-text-block">
+        <h1 class="hero-title">Dinner<br />and<br />Award Night</h1>
+        <p class="hero-sub">
+          <span class="star">★</span>
+          Midnight Elegance
+          <span class="star">★</span>
+        </p>
+      </div>
+
+      <div class="hero-bottom">
+        <button
+          class="btn-vote-now"
+          onclick="goTo('page-categories')"
+        >
+          Vote Now
+        </button>
+        <p class="hero-countdown">
+          Voting ends in <span id="countdown-display">1wk 5d 3h</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="page" id="page-categories">
+      <header class="cat-header">
+        <span class="cat-header-title">BAMSSA OOU</span>
+        <div class="cat-header-logo">
+          <img src="logo.png" alt="logo" />
+        </div>
+        <span class="cat-header-page">Voting Page</span>
+      </header>
+
+      <div class="cat-body">
+        <h2 class="cat-heading">Categories</h2>
+        <div class="cat-heading-line"></div>
+
+        <div class="accordion" id="accordion"></div>
+      </div>
+
+      <div class="cat-footer">
+        <div>
+          <div class="footer-total-label">Total:</div>
+          <div class="footer-total-amount">
+            ₦<span id="total-display">0</span>
+          </div>
+        </div>
+        <button class="btn-cast-vote" onclick="checkAmount()">
+          CAST VOTE
+        </button>
+      </div>
+    </section>
+
+    <section class="page" id="page-payment">
+      <button class="pay-back" onclick="goTo('page-categories')">←</button>
+
+      <div class="pay-card">
+        <h2 class="pay-title">Pay NGN <span id="pay-amount">0</span></h2>
+        <p class="pay-sub">via Paystack</p>
+
+        <div class="pay-field">
+          <svg width="18" height="14" viewBox="0 0 20 14" fill="none">
+            <rect
+              x="1"
+              y="1"
+              width="18"
+              height="12"
+              rx="2"
+              stroke="#555"
+              stroke-width="1.5"
+            />
+            <rect x="1" y="4" width="18" height="3" fill="#555" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Card Number"
+            maxlength="19"
+            id="card-num"
+            oninput="formatCard(this)"
+            inputmode="numeric"
+          />
+        </div>
+
+        <div class="pay-row">
+          <div class="pay-field">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+              <rect
+                x="3"
+                y="3"
+                width="14"
+                height="14"
+                rx="2"
+                stroke="#555"
+                stroke-width="1.5"
+              />
+              <path d="M8 3v14M3 8h14" stroke="#555" stroke-width="1.5" />
+            </svg>
+            <input
+              type="text"
+              placeholder="MM / YY"
+              maxlength="7"
+              id="expiry"
+              oninput="formatExpiry(this)"
+              inputmode="numeric"
+            />
+          </div>
+          <div class="pay-field">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+              <rect
+                x="2"
+                y="6"
+                width="16"
+                height="12"
+                rx="2"
+                stroke="#555"
+                stroke-width="1.5"
+              />
+              <path d="M6 6V5a4 4 0 018 0v1" stroke="#555" stroke-width="1.5" />
+            </svg>
+            <input
+              type="text"
+              placeholder="CVV"
+              maxlength="3"
+              id="cvv"
+              inputmode="numeric"
+            />
+          </div>
+        </div>
+
+        <div class="pay-or">or</div>
+
+        <div class="pay-alt">
+          <div class="pay-alt-icon">
+            <svg width="20" height="16" viewBox="0 0 24 20" fill="none">
+              <rect
+                x="2"
+                y="2"
+                width="20"
+                height="16"
+                rx="3"
+                stroke="#555"
+                stroke-width="1.5"
+              />
+              <path
+                d="M7 10h10M7 14h5"
+                stroke="#555"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <span class="pay-alt-label">Pay with Bank</span>
+        </div>
+        <div class="pay-alt">
+          <div class="pay-alt-icon">
+            <svg width="16" height="20" viewBox="0 0 16 24" fill="none">
+              <rect
+                x="2"
+                y="2"
+                width="12"
+                height="20"
+                rx="3"
+                stroke="#555"
+                stroke-width="1.5"
+              />
+              <circle cx="8" cy="18" r="1.5" fill="#555" />
+            </svg>
+          </div>
+          <span class="pay-alt-label">Pay with USSD</span>
+        </div>
+
+        <button class="btn-pay-now" onclick="processPayment()">Pay Now</button>
+
+        <div class="pay-brands">
+          <!-- VISA -->
+          <svg height="20" viewBox="0 0 60 20" fill="none">
+            <text
+              x="0"
+              y="16"
+              font-family="Arial"
+              font-size="16"
+              font-weight="900"
+              fill="#1a1f71"
+            >
+              VISA
+            </text>
+          </svg>
+          <!-- Mastercard circles -->
+          <svg width="36" height="22" viewBox="0 0 36 22">
+            <circle cx="13" cy="11" r="10" fill="#eb001b" opacity="0.9" />
+            <circle cx="23" cy="11" r="10" fill="#f79e1b" opacity="0.9" />
+            <ellipse
+              cx="18"
+              cy="11"
+              rx="4"
+              ry="10"
+              fill="#ff5f00"
+              opacity="0.85"
+            />
+          </svg>
+          <!-- Verve -->
+          <svg height="20" viewBox="0 0 56 20" fill="none">
+            <text
+              x="0"
+              y="15"
+              font-family="Arial"
+              font-size="13"
+              font-weight="900"
+              fill="#003087"
+            >
+              Verve
+            </text>
+          </svg>
+        </div>
+        <p class="pay-secured">Secured by paystack</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-success">
+      <div class="success-icon">
+        <svg viewBox="0 0 44 44" fill="none">
+          <circle
+            cx="22"
+            cy="22"
+            r="21"
+            stroke="rgba(255,255,255,0.3)"
+            stroke-width="2"
+          />
+          <path
+            d="M12 22l7 7 13-13"
+            stroke="white"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <h2 class="success-title">Payment Successful!</h2>
+      <p class="success-msg">
+        NGN <strong id="success-amount">400</strong> has been successfully paid.
+      </p>
+      <button class="btn-back-voting" onclick="goTo('page-categories')">
+        ← &nbsp; Back to Voting Page
+      </button>
+    </section>
+
+    <script>
+      const categories = [
+        {
+          name: "Executive of the Year",
+          candidates: [
+            "Umar Abibakar",
+            "Adebayo Osinowo",
+            "Amara Onyeka",
+            "Isah Ahmed",
+            "Ronke Ajayi",
+            "Ejike Ugwu",
+            "Kemi Adeleke",
+            "Azubike Okafor",
+            "Hassana Bello",
+            "Damilola Ogunwale",
+          ],
+        },
+        {
+          name: "Most Beautiful",
+          candidates: [
+            "Fatima Lawal",
+            "Chisom Eze",
+            "Adaeze Nwosu",
+            "Blessing Okonkwo",
+            "Mariam Yusuf",
+            "Toluwani Bello",
+          ],
+        },
+        {
+          name: "Sportsman of the Year",
+          candidates: [
+            "Chukwuemeka Eze",
+            "Oluwaseun Adeyemi",
+            "Ibrahim Musa",
+            "David Okonkwo",
+            "Tunde Salami",
+            "Emeka Obi",
+          ],
+        },
+        {
+          name: "Fresher of the Year",
+          candidates: [
+            "Aisha Mohammed",
+            "Chiamaka Obi",
+            "Grace Adeyemi",
+            "Ngozi Eze",
+            "Yetunde Balogun",
+            "Funke Adesanya",
+          ],
+        },
+        {
+          name: "Most Jovial Male",
+          candidates: [
+            "Seun Adeleke",
+            "Nnamdi Okafor",
+            "Tunde Awojobi",
+            "Chidi Eze",
+            "Bashir Musa",
+            "Kola Adeyemi",
+          ],
+        },
+        {
+          name: "Best Dressed Female",
+          candidates: [
+            "Amaka Obi",
+            "Folake Adeyemi",
+            "Zainab Umar",
+            "Chidinma Nwosu",
+            "Titilayo Ojo",
+            "Hauwa Ibrahim",
+          ],
+        },
+        {
+          name: "Finalist of the Year",
+          candidates: [
+            "Emeka Okonkwo",
+            "Sola Adebayo",
+            "Binta Musa",
+            "Chukwudi Eze",
+            "Remi Adeyemi",
+            "Nkechi Obi",
+          ],
+        },
+        {
+          name: "Brand of the Year",
+          candidates: [
+            "TommyJay Creations",
+            "Zenpods Nigeria",
+            "Lolita Intimates",
+            "DOR Fods",
+            "Studio Noir",
+            "CreativeHub NG",
+          ],
+        },
+      ];
+
+      const PRICE_PER_VOTE = 50;
+      const BASE_TOTAL = 0;
+      let votes = {}; 
+
+      function buildAccordion() {
+        const acc = document.getElementById("accordion");
+        acc.innerHTML = "";
+        categories.forEach((cat, ci) => {
+          const item = document.createElement("div");
+          item.className = "acc-item";
+          item.innerHTML = `
+      <button class="acc-trigger" onclick="toggleAcc(${ci})">
+        <span>${cat.name}</span>
+        <span class="acc-chevron">
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+      <div class="acc-panel" id="panel-${ci}">
+        ${cat.candidates
+          .map(
+            (name, ni) => `
+          <div class="acc-candidate">
+            <span class="cand-name">${name}</span>
+            <div class="vote-controls">
+              <button class="vote-btn" onclick="changeVote(${ci},${ni},-1)">−</button>
+              <span class="vote-count" id="vc-${ci}-${ni}">0</span>
+              <button class="vote-btn" onclick="changeVote(${ci},${ni},1)">+</button>
+            </div>
+          </div>`,
+          )
+          .join("")}
+      </div>`;
+          acc.appendChild(item);
+        });
+      }
+
+      function toggleAcc(ci) {
+        const item = document.getElementById("accordion").children[ci];
+        const isOpen = item.classList.contains("open");
+        document
+          .querySelectorAll(".acc-item")
+          .forEach((i) => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      }
+
+      function changeVote(ci, ni, delta) {
+        const key = `${ci}-${ni}`;
+        votes[key] = Math.max(0, (votes[key] || 0) + delta);
+        const el = document.getElementById(`vc-${ci}-${ni}`);
+        el.textContent = votes[key];
+        el.classList.toggle("has-votes", votes[key] > 0);
+        updateTotal();
+      }
+
+      function updateTotal() {
+        const totalVotes = Object.values(votes).reduce((s, v) => s + v, 0);
+        const total = BASE_TOTAL + totalVotes * PRICE_PER_VOTE;
+        document.getElementById("total-display").textContent =
+          total.toLocaleString();
+        document.getElementById("pay-amount").textContent =
+          total.toLocaleString();
+        document.getElementById("success-amount").textContent =
+          total.toLocaleString();
+      }
+
+      function goTo(pageId) {
+        const current = document.querySelector(".page.active");
+        const next = document.getElementById(pageId);
+        if (!next || current === next) return;
+        current.classList.add("exit-left");
+        setTimeout(() => current.classList.remove("active", "exit-left"), 400);
+        next.classList.add("active");
+      }
+
+      function processPayment() {
+        const num = document
+          .getElementById("card-num")
+          .value.replace(/\s/g, "");
+        const exp = document.getElementById("expiry").value;
+        const cvv = document.getElementById("cvv").value;
+        if (num.length < 16 || exp.length < 4 || cvv.length < 3) {
+          const card = document.querySelector(".pay-card");
+          card.style.animation = "none";
+          card.style.transform = "translateX(-8px)";
+          setTimeout(() => {
+            card.style.transform = "translateX(8px)";
+          }, 80);
+          setTimeout(() => {
+            card.style.transform = "translateX(0)";
+            card.style.transition = "transform 0.3s";
+          }, 160);
+          return;
+        }
+        goTo("page-success");
+      }
+
+      function formatCard(el) {
+        let v = el.value.replace(/\D/g, "").slice(0, 16);
+        el.value = v.replace(/(\d{4})(?=\d)/g, "$1 ");
+      }
+      function formatExpiry(el) {
+        let v = el.value.replace(/\D/g, "").slice(0, 4);
+        if (v.length >= 2) v = v.slice(0, 2) + " / " + v.slice(2);
+        el.value = v;
+      }
+
+      function checkAmount(){
+        const amount = document.getElementById("total-display")
+        let amountValue = Number(amount.textContent)
+        if(amountValue < 1){
+          return
+        }else{
+          goTo('page-payment')
+          amount.textContent = 0
+          const votes = document.querySelectorAll(".vote-count")
+          votes.forEach(vote => {
+            vote.textContent = "0"
+          })
+        }
+      }
+
+      buildAccordion();
+    </script>
+  </body>
+</html>
